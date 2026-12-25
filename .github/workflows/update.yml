@@ -1,1 +1,92 @@
 
+name: V2Ray Auto Collector Pro
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "17,47 * * * *"
+
+  push:
+    branches:
+      - main
+    paths:
+      - "collector.py"
+      - "requirements.txt"
+      - "sources.txt"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v2ray-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect and Test Configs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Xray Core
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y curl unzip
+
+          curl -fL \
+            https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip \
+            -o /tmp/xray.zip
+
+          mkdir -p /tmp/xray
+          unzip -o /tmp/xray.zip -d /tmp/xray
+
+          sudo install /tmp/xray/xray /usr/local/bin/xray
+
+          xray version
+
+      - name: Run Collector
+        env:
+          XRAY_BIN: xray
+          MAX_CONFIGS: "250"
+          TEST_TIMEOUT: "8"
+          FETCH_TIMEOUT: "20"
+        run: |
+          python collector.py
+
+      - name: Check Output
+        run: |
+          ls -lah configs/
+          test -f configs/all.txt
+          test -f configs/results.json
+          test -f configs/summary.json
+
+      - name: Commit Results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add configs/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update tested proxy configs"
+            git push
+          else
+            echo "No changes to publish."
+          fi
+
