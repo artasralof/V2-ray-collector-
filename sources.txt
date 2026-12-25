@@ -1,3 +1,1 @@
-# هر خط یک URL از منبع عمومی و مجاز
-# مثال:
-# https://example.org/subscription.txt
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt
