@@ -1,1 +1,1 @@
-https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/mini.txt
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt
