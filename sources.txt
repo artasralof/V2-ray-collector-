@@ -1,0 +1,3 @@
+# هر خط یک URL از منبع عمومی و مجاز
+# مثال:
+# https://example.org/subscription.txt
