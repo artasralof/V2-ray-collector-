@@ -1,7 +1,7 @@
 {
-  "fetched": 3028,
+  "fetched": 2959,
   "tested": 250,
-  "working": 168,
-  "failed_or_invalid": 82,
-  "updated_at_utc": "2026-12-27T05:46:11Z"
+  "working": 184,
+  "failed_or_invalid": 66,
+  "updated_at_utc": "2026-12-27T12:13:11Z"
 }
